@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specific Commits"
+  short_description: "Commit each requested change before starting the next"
+  default_prompt: "Use $specific-commits to implement, verify and commit each requested change separately."
