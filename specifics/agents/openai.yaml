@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specifics"
+  short_description: "Separate requested changes and verify each in order"
+  default_prompt: "Use $specifics to identify and implement each requested change in order."
