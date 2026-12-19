@@ -1,25 +1,31 @@
 ---
 name: specifics
-description: Identify the specific changes in a Git implementation request and name them in one short lowercase commit subject joined with plus signs. Use for single edits or lists of changes when committing is requested or covered by a standing preference. Skip planning, review and no-commit requests.
+description: Group, name, commit and push completed implementation changes to GitHub. Use for edits in GitHub-backed projects following this user's commit workflow, even without a separate push request. Skip questions, planning and review-only tasks.
 ---
 
 # Specifics
 
-Read the whole request. Identify each distinct requested outcome in the user's order. Apply corrections to earlier wording. Treat examples, reasons and constraints as context unless the user asks to change them.
+When active, commit and push all completed changes from the current request to GitHub automatically. No separate push request is needed. Respect explicit overrides such as local-only work, no commits, a particular branch, grouping or exact wording.
 
-Inspect the branch, status and staged and unstaged diffs before editing. Implement the changes together when convenient. Verify each outcome and preserve unrelated work. Stage only the intended changes, inspect the staged diff and run `git diff --cached --check`. Keep unrelated staged edits out of the commit without discarding them.
+## Group by scope
 
-Default to one commit for the request. Separate the changes in the subject using exactly ` + ` between phrases.
+Changes can be implemented together. Decide commit boundaries from the actual diff.
 
-- Write one short lowercase action and target per change. Prefer two to five words and the user's vocabulary.
-- For one change, use just its phrase. Omit trailing punctuation, vague summaries and redundant detail.
-- Name only changes present in the commit. Skip empty commits. Keep implementation details in the body if needed.
-- Follow explicit instructions for exact wording, grouping or separate commits.
+- Give each substantial change its own commit. Consider implementation size, new behavior and whether someone would want to review or revert it independently. Keep its supporting tests, documentation and minor follow-up fixes together.
+- Combine remaining small tweaks from the request into one commit when practical. A lone tweak gets its own commit. Keep independent tweaks out of a large feature commit.
+- Split by outcome even when changes share a file. Use selective staging as needed.
 
-Examples
+## Name each commit
 
-- “Remove the header” → `remove header`
-- “Remove the header, make the board larger and leave the footer alone” → `remove header + enlarge board`
-- “Fix undo and show remaining walls” → `fix undo + show remaining walls`
+Write a short lowercase action and target for each outcome, usually two to five words. Use lowercase for acronyms too. Join grouped phrases with exactly ` + `. Omit trailing punctuation. Describe only what the commit contains.
 
-Verify the resulting commit. Push only when authorized and verify the remote tip after pushing. Report the hash, subject, checks and push status.
+For a request to design an XYZ API wrapping the YouTube API, remove the delete button and shorten the footer, push two commits in order.
+
+1. `wrap youtube api in xyz`
+2. `remove delete button + shorten footer`
+
+## Publish
+
+Inspect the branch, remote, status, staged and unstaged diffs and any unpushed commits before work. Preserve unrelated work and keep it out of the commits and push. Verify the changes, inspect each staged diff and run `git diff --cached --check`. Skip empty commits.
+
+Push the resulting commits to the intended GitHub branch in one normal push. Verify the remote tip matches the final local commit. If the destination is ambiguous or publishing is blocked, preserve the commits and report the blocker. Never force-push to resolve a rejection. Report hashes, subjects, checks and push status.

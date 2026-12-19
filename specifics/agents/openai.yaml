@@ -1,4 +1,4 @@
 interface:
   display_name: "Specifics"
-  short_description: "Join short lowercase changes in one commit subject"
-  default_prompt: "Use $specifics to commit my changes together with short lowercase phrases separated by +."
+  short_description: "Push major changes separately and group small tweaks"
+  default_prompt: "Use $specifics to commit and push my changes to GitHub. Give each large change its own commit and group small tweaks with short lowercase phrases joined by +."
